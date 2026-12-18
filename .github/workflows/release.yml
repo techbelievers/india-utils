@@ -16,7 +16,7 @@ jobs:
     outputs:
       version: ${{ steps.v.outputs.version }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - id: v
         run: |
           TAG="${GITHUB_REF_NAME#v}"
@@ -38,7 +38,7 @@ jobs:
       run:
         working-directory: js
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Skip if this version is already on npm
         id: exists
         env:
@@ -74,7 +74,7 @@ jobs:
       run:
         working-directory: java
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Skip if this version is already on Maven Central
         id: exists
         env:
@@ -110,7 +110,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Create release with the CHANGELOG section
         env:
           GH_TOKEN: ${{ github.token }}
