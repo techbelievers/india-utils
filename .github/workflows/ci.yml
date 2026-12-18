@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  js-quality:
+    name: JS lint, types, coverage, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+      - run: npm ci
+      - name: Generated data is up to date with /data/states.json
+        run: npm run check:generated
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run coverage
+      - run: npm run build
+      - name: Package contents
+        run: npm pack --dry-run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: js-coverage
+          path: js/coverage
+          retention-days: 7
+
+  js-test:
+    name: JS tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Built package loads as ESM and CJS
+        run: |
+          npm run build
+          node -e "const u=require('./dist/index.cjs'); if(!u.isValidGstin('27AAACR5055K1Z7')) process.exit(1)"
+          node --input-type=module -e "import {formatRupees} from './dist/index.js'; if(formatRupees(1234567.5)!=='₹12,34,567.50') process.exit(1)"
+
+  java:
+    name: Java ${{ matrix.java }} / Spring Boot ${{ matrix.boot }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - java: 17
+            boot: 3.5.16
+          - java: 21
+            boot: 3.5.16
+          - java: 21
+            boot: 4.2.1
+          - java: 25
+            boot: 4.2.1
+    defaults:
+      run:
+        working-directory: java
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - name: Build, test, coverage gate, format check
+        run: ./mvnw -B -ntp verify -Dspring-boot.version=${{ matrix.boot }}
+      - uses: actions/upload-artifact@v4
+        if: matrix.java == 17
+        with:
+          name: java-coverage
+          path: java/*/target/site/jacoco
+          retention-days: 7
+
+  java-release-dry-run:
+    name: Java release profile (javadoc, sources, no signing)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: java
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - run: ./mvnw -B -ntp -Prelease -Dgpg.skip -DskipTests package
+
+  versions-in-sync:
+    name: npm and Maven versions match
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          JS=$(node -p "require('./js/package.json').version")
+          JAVA=$(sed -n '/<artifactId>india-utils-parent<\/artifactId>/{n;s/.*<version>\(.*\)<\/version>.*/\1/p;}' java/pom.xml)
+          echo "npm=$JS maven=$JAVA"
+          test "$JS" = "$JAVA"
