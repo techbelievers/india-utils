@@ -7,9 +7,9 @@ The manual commands are also given below for your first release, or for when CI 
 | Artifact | Registry | Built from |
 | --- | --- | --- |
 | `@techbelievers/india-utils` | npm | `js/` |
-| `com.techbelievers:india-utils-parent` (pom) | Maven Central | `java/pom.xml` |
-| `com.techbelievers:india-utils` | Maven Central | `java/core` |
-| `com.techbelievers:india-utils-spring-boot-starter` | Maven Central | `java/spring-boot-starter` |
+| `io.github.techbelievers:india-utils-parent` (pom) | Maven Central | `java/pom.xml` |
+| `io.github.techbelievers:india-utils` | Maven Central | `java/core` |
+| `io.github.techbelievers:india-utils-spring-boot-starter` | Maven Central | `java/spring-boot-starter` |
 
 ---
 
@@ -46,10 +46,11 @@ Then, in **Settings**:
 ### 3. Maven Central (Sonatype Central Portal)
 
 1. Sign in at https://central.sonatype.com (GitHub login is fine).
-2. **Register the namespace `com.techbelievers`.** Central checks that you own the domain
-   `techbelievers.com`: add the DNS **TXT** record it shows you, then click *Verify*.
-   - If you cannot add DNS records for that domain, use `io.github.techbelievers` instead (verified
-     automatically through GitHub). Then change `<groupId>` in `java/pom.xml`, the README and the docs.
+2. **Namespace `io.github.techbelievers`.** Because you signed in with the GitHub account
+   `techbelievers`, Central verifies this namespace for you. Check that it shows as *Verified* under
+   **Namespaces**. If not, add it and follow the GitHub verification step: create the temporary public
+   repository it names, then click *Verify*. (The Java package names stay `com.techbelievers.indiautils`.
+   Central does not require them to match the groupId.)
 3. Under **Account → Generate User Token**, create a token. You get a username and a password.
 4. Create a GPG signing key and publish the public half:
 
@@ -155,7 +156,7 @@ gh release create v0.1.0 --title v0.1.0 --notes-from-tag
 ### 3. After the release
 
 - Check https://www.npmjs.com/package/@techbelievers/india-utils and
-  https://central.sonatype.com/artifact/com.techbelievers/india-utils.
+  https://central.sonatype.com/artifact/io.github.techbelievers/india-utils.
 - Install it in a scratch project (`npm i @techbelievers/india-utils`, and a Spring Boot app with the starter).
 - Announce it: GitHub Discussions, LinkedIn, dev.to / Hashnode, r/developersIndia.
 

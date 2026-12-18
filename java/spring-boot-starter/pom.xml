@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>com.techbelievers</groupId>
+    <groupId>io.github.techbelievers</groupId>
     <artifactId>india-utils-parent</artifactId>
     <version>0.1.0</version>
   </parent>
@@ -27,7 +27,7 @@
 
   <dependencies>
     <dependency>
-      <groupId>com.techbelievers</groupId>
+      <groupId>io.github.techbelievers</groupId>
       <artifactId>india-utils</artifactId>
     </dependency>
     <dependency>
@@ -40,7 +40,7 @@
       <optional>true</optional>
     </dependency>
     <dependency>
-      <groupId>com.techbelievers</groupId>
+      <groupId>io.github.techbelievers</groupId>
       <artifactId>india-utils</artifactId>
       <version>${project.version}</version>
       <type>test-jar</type>

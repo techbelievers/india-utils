@@ -13,7 +13,7 @@ body:
       label: Package
       options:
         - npm (@techbelievers/india-utils)
-        - Java (com.techbelievers:india-utils)
+        - Java (io.github.techbelievers:india-utils)
         - Spring Boot starter
         - Shared data (states / test vectors)
     validations:

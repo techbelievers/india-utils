@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/techbelievers/india-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/techbelievers/india-utils/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@techbelievers/india-utils?logo=npm)](https://www.npmjs.com/package/@techbelievers/india-utils)
-[![Maven Central](https://img.shields.io/maven-central/v/com.techbelievers/india-utils?logo=apachemaven)](https://central.sonatype.com/artifact/com.techbelievers/india-utils)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.techbelievers/india-utils?logo=apachemaven)](https://central.sonatype.com/artifact/io.github.techbelievers/india-utils)
 [![minzipped size](https://img.shields.io/bundlephobia/minzip/@techbelievers/india-utils)](https://bundlephobia.com/package/@techbelievers/india-utils)
 [![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -48,7 +48,7 @@ Works in Node.js ≥ 18 and modern browsers (ES2020). Tree-shakeable, about 5 kB
 
 ```xml
 <dependency>
-  <groupId>com.techbelievers</groupId>
+  <groupId>io.github.techbelievers</groupId>
   <artifactId>india-utils</artifactId>
   <version>0.1.0</version>
 </dependency>
@@ -57,14 +57,14 @@ Works in Node.js ≥ 18 and modern browsers (ES2020). Tree-shakeable, about 5 kB
 ### Gradle
 
 ```kotlin
-implementation("com.techbelievers:india-utils:0.1.0")
+implementation("io.github.techbelievers:india-utils:0.1.0")
 ```
 
 ### Spring Boot starter
 
 ```xml
 <dependency>
-  <groupId>com.techbelievers</groupId>
+  <groupId>io.github.techbelievers</groupId>
   <artifactId>india-utils-spring-boot-starter</artifactId>
   <version>0.1.0</version>
 </dependency>

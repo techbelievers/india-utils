@@ -17,8 +17,8 @@ All notable changes to this project are documented here. The format follows
 - Reference data: 36 states and union territories with GST state codes and RTO prefixes, and PAN holder types.
 - Shared `data/test-vectors.json` run by both the Vitest and the JUnit suites.
 - `@techbelievers/india-utils` npm package (ESM + CJS + types, zero dependencies).
-- `com.techbelievers:india-utils` Java 17+ library (zero dependencies).
-- `com.techbelievers:india-utils-spring-boot-starter` with `@ValidGstin`, `@ValidPan`, `@ValidIfsc`,
+- `io.github.techbelievers:india-utils` Java 17+ library (zero dependencies).
+- `io.github.techbelievers:india-utils-spring-boot-starter` with `@ValidGstin`, `@ValidPan`, `@ValidIfsc`,
   `@ValidIndianMobile`, `@ValidPincode`, `@ValidUpiId` and an auto-configured `IndianFormatter` bean.
 
 [Unreleased]: https://github.com/techbelievers/india-utils/compare/v0.1.0...HEAD
