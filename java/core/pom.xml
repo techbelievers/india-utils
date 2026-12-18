@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.techbelievers</groupId>
+    <artifactId>india-utils-parent</artifactId>
+    <version>0.1.0</version>
+  </parent>
+
+  <artifactId>india-utils</artifactId>
+  <name>India Utils</name>
+  <description>Zero-dependency Java library to validate and format Indian data: GSTIN (with check digit), PAN, IFSC, mobile, PIN code, UPI ID, vehicle numbers, lakh/crore formatting and number-to-words.</description>
+  <url>https://github.com/techbelievers/india-utils</url>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <resources>
+      <!-- The shared reference data from /data is packaged into the jar. -->
+      <resource>
+        <targetPath>com/techbelievers/indiautils</targetPath>
+        <directory>${project.basedir}/../../data</directory>
+        <includes>
+          <include>states.json</include>
+        </includes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <Automatic-Module-Name>com.techbelievers.indiautils</Automatic-Module-Name>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <indiautils.testVectors>${project.basedir}/../../data/test-vectors.json</indiautils.testVectors>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
