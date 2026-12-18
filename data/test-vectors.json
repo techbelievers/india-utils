@@ -1,0 +1,925 @@
+{
+  "$comment": "Shared test vectors. The TypeScript (Vitest) and Java (JUnit) suites both run every case in this file, so the two implementations cannot drift apart. Add a case here first when changing behaviour.",
+  "version": 1,
+  "validators": {
+    "gstin": [
+      {
+        "input": "27AAACR5055K1Z7",
+        "valid": true,
+        "note": "Reliance Industries Ltd, Maharashtra. Publicly listed company GSTIN, shown on public GST lookup sites (knowyourgst.com, taxadda.com); checksum verified."
+      },
+      {
+        "input": "24AAACR5055K1ZD",
+        "valid": true,
+        "note": "Reliance Industries Ltd, Gujarat. Publicly listed company GSTIN, shown on public GST lookup sites (knowyourgst.com, taxadda.com); checksum verified."
+      },
+      {
+        "input": "29AAACI4798L1ZU",
+        "valid": true,
+        "note": "Infosys Ltd, Karnataka. Publicly listed company GSTIN, shown on public GST lookup sites (knowyourgst.com, taxadda.com); checksum verified."
+      },
+      {
+        "input": "07AAACI4798L1Z0",
+        "valid": true,
+        "note": "Infosys Ltd, Delhi. Publicly listed company GSTIN, shown on public GST lookup sites (knowyourgst.com, taxadda.com); checksum verified."
+      },
+      {
+        "input": "27AAACR4849R1ZL",
+        "valid": true,
+        "note": "Tata Consultancy Services Ltd, Maharashtra. Publicly listed company GSTIN, shown on public GST lookup sites (knowyourgst.com, taxadda.com); checksum verified."
+      },
+      {
+        "input": "33AAACR4849R1ZS",
+        "valid": true,
+        "note": "Tata Consultancy Services Ltd, Tamil Nadu. Publicly listed company GSTIN, shown on public GST lookup sites (knowyourgst.com, taxadda.com); checksum verified."
+      },
+      {
+        "input": "27aaacr5055k1z7",
+        "valid": true,
+        "note": "lower case is normalised"
+      },
+      {
+        "input": "  27AAACR5055K1Z7  ",
+        "valid": true,
+        "note": "surrounding whitespace is trimmed"
+      },
+      {
+        "input": "97AAACR5055K1Z0",
+        "valid": true,
+        "note": "97 = Other Territory"
+      },
+      {
+        "input": "29AAACI4798LAZL",
+        "valid": true,
+        "note": "entity number may be a letter"
+      },
+      {
+        "input": "",
+        "valid": false,
+        "reason": "EMPTY"
+      },
+      {
+        "input": "   ",
+        "valid": false,
+        "reason": "EMPTY"
+      },
+      {
+        "input": "27AAACR5055K1Z",
+        "valid": false,
+        "reason": "INVALID_LENGTH"
+      },
+      {
+        "input": "27AAACR5055K1Z77",
+        "valid": false,
+        "reason": "INVALID_LENGTH"
+      },
+      {
+        "input": "27AAACR5055K1Y7",
+        "valid": false,
+        "reason": "INVALID_FORMAT",
+        "note": "14th character must be Z"
+      },
+      {
+        "input": "27AAACR5055K0Z8",
+        "valid": false,
+        "reason": "INVALID_FORMAT",
+        "note": "entity number cannot be 0"
+      },
+      {
+        "input": "2AAAACR5055K1Z7",
+        "valid": false,
+        "reason": "INVALID_FORMAT"
+      },
+      {
+        "input": "27AAAC55055K1Z7",
+        "valid": false,
+        "reason": "INVALID_FORMAT"
+      },
+      {
+        "input": "27AAACR5055K1Z#",
+        "valid": false,
+        "reason": "INVALID_FORMAT"
+      },
+      {
+        "input": "40AAACR5055K1ZJ",
+        "valid": false,
+        "reason": "INVALID_STATE_CODE"
+      },
+      {
+        "input": "00AAACR5055K1ZN",
+        "valid": false,
+        "reason": "INVALID_STATE_CODE"
+      },
+      {
+        "input": "27AAADR5055K1Z5",
+        "valid": false,
+        "reason": "INVALID_PAN",
+        "note": "PAN holder type D does not exist"
+      },
+      {
+        "input": "27AAACR5055K1Z8",
+        "valid": false,
+        "reason": "INVALID_CHECKSUM"
+      },
+      {
+        "input": "29AAACI4798L1ZQ",
+        "valid": false,
+        "reason": "INVALID_CHECKSUM"
+      }
+    ],
+    "pan": [
+      {
+        "input": "AAACR5055K",
+        "valid": true
+      },
+      {
+        "input": "AAACI4798L",
+        "valid": true
+      },
+      {
+        "input": "ABCPE1234F",
+        "valid": true
+      },
+      {
+        "input": "ABCTE1234F",
+        "valid": true
+      },
+      {
+        "input": "abcfe1234f",
+        "valid": true
+      },
+      {
+        "input": "",
+        "valid": false,
+        "reason": "EMPTY"
+      },
+      {
+        "input": "ABCPE1234",
+        "valid": false,
+        "reason": "INVALID_LENGTH"
+      },
+      {
+        "input": "ABCPE1234FF",
+        "valid": false,
+        "reason": "INVALID_LENGTH"
+      },
+      {
+        "input": "ABCP51234F",
+        "valid": false,
+        "reason": "INVALID_FORMAT"
+      },
+      {
+        "input": "1BCPE1234F",
+        "valid": false,
+        "reason": "INVALID_FORMAT"
+      },
+      {
+        "input": "ABCPE12345",
+        "valid": false,
+        "reason": "INVALID_FORMAT"
+      },
+      {
+        "input": "ABCPE12A4F",
+        "valid": false,
+        "reason": "INVALID_FORMAT"
+      },
+      {
+        "input": "ABCDE1234F",
+        "valid": false,
+        "reason": "INVALID_HOLDER_TYPE"
+      },
+      {
+        "input": "ABCZE1234F",
+        "valid": false,
+        "reason": "INVALID_HOLDER_TYPE"
+      }
+    ],
+    "ifsc": [
+      {
+        "input": "SBIN0000001",
+        "valid": true
+      },
+      {
+        "input": "HDFC0000001",
+        "valid": true
+      },
+      {
+        "input": "ICIC0ABC123",
+        "valid": true
+      },
+      {
+        "input": "sbin0000300",
+        "valid": true
+      },
+      {
+        "input": "",
+        "valid": false,
+        "reason": "EMPTY"
+      },
+      {
+        "input": "SBIN000001",
+        "valid": false,
+        "reason": "INVALID_LENGTH"
+      },
+      {
+        "input": "SBIN00000011",
+        "valid": false,
+        "reason": "INVALID_LENGTH"
+      },
+      {
+        "input": "SBI10000000",
+        "valid": false,
+        "reason": "INVALID_BANK_CODE"
+      },
+      {
+        "input": "1BIN0000001",
+        "valid": false,
+        "reason": "INVALID_BANK_CODE"
+      },
+      {
+        "input": "SBIN1000001",
+        "valid": false,
+        "reason": "INVALID_RESERVED_CHAR"
+      },
+      {
+        "input": "SBINA000001",
+        "valid": false,
+        "reason": "INVALID_RESERVED_CHAR"
+      },
+      {
+        "input": "SBIN0ABC-12",
+        "valid": false,
+        "reason": "INVALID_BRANCH_CODE"
+      },
+      {
+        "input": "SBIN0 00001",
+        "valid": false,
+        "reason": "INVALID_BRANCH_CODE"
+      }
+    ],
+    "mobile": [
+      {
+        "input": "9876543210",
+        "valid": true,
+        "normalized": "+919876543210"
+      },
+      {
+        "input": "+91 98765 43210",
+        "valid": true,
+        "normalized": "+919876543210"
+      },
+      {
+        "input": "+91-98765-43210",
+        "valid": true,
+        "normalized": "+919876543210"
+      },
+      {
+        "input": "919876543210",
+        "valid": true,
+        "normalized": "+919876543210"
+      },
+      {
+        "input": "09876543210",
+        "valid": true,
+        "normalized": "+919876543210"
+      },
+      {
+        "input": "6000000000",
+        "valid": true,
+        "normalized": "+916000000000"
+      },
+      {
+        "input": "7012345678",
+        "valid": true,
+        "normalized": "+917012345678"
+      },
+      {
+        "input": "9198765432",
+        "valid": true,
+        "normalized": "+919198765432"
+      },
+      {
+        "input": "+919876543210",
+        "valid": true,
+        "normalized": "+919876543210"
+      },
+      {
+        "input": "",
+        "valid": false,
+        "reason": "EMPTY",
+        "normalized": null
+      },
+      {
+        "input": "5876543210",
+        "valid": false,
+        "reason": "INVALID_START_DIGIT",
+        "normalized": null
+      },
+      {
+        "input": "0123456789",
+        "valid": false,
+        "reason": "INVALID_START_DIGIT",
+        "normalized": null
+      },
+      {
+        "input": "98765",
+        "valid": false,
+        "reason": "INVALID_LENGTH",
+        "normalized": null
+      },
+      {
+        "input": "98765abcde",
+        "valid": false,
+        "reason": "INVALID_CHARACTERS",
+        "normalized": null
+      },
+      {
+        "input": "+1 9876543210",
+        "valid": false,
+        "reason": "INVALID_COUNTRY_CODE",
+        "normalized": null
+      },
+      {
+        "input": "+9198765432101",
+        "valid": false,
+        "reason": "INVALID_LENGTH",
+        "normalized": null
+      },
+      {
+        "input": "0919876543210",
+        "valid": false,
+        "reason": "INVALID_LENGTH",
+        "normalized": null
+      },
+      {
+        "input": "91987654321",
+        "valid": false,
+        "reason": "INVALID_LENGTH",
+        "normalized": null
+      },
+      {
+        "input": "+91+9876543210",
+        "valid": false,
+        "reason": "INVALID_CHARACTERS",
+        "normalized": null
+      },
+      {
+        "input": "(987) 654-3210",
+        "valid": false,
+        "reason": "INVALID_CHARACTERS",
+        "normalized": null
+      }
+    ],
+    "pincode": [
+      {
+        "input": "400001",
+        "valid": true
+      },
+      {
+        "input": "110001",
+        "valid": true
+      },
+      {
+        "input": " 560001 ",
+        "valid": true
+      },
+      {
+        "input": "999999",
+        "valid": true
+      },
+      {
+        "input": "",
+        "valid": false,
+        "reason": "EMPTY"
+      },
+      {
+        "input": "012345",
+        "valid": false,
+        "reason": "INVALID_FIRST_DIGIT"
+      },
+      {
+        "input": "40001",
+        "valid": false,
+        "reason": "INVALID_LENGTH"
+      },
+      {
+        "input": "4000011",
+        "valid": false,
+        "reason": "INVALID_LENGTH"
+      },
+      {
+        "input": "40000A",
+        "valid": false,
+        "reason": "INVALID_CHARACTERS"
+      },
+      {
+        "input": "400 001",
+        "valid": false,
+        "reason": "INVALID_CHARACTERS"
+      },
+      {
+        "input": "-40001",
+        "valid": false,
+        "reason": "INVALID_CHARACTERS"
+      }
+    ],
+    "upi": [
+      {
+        "input": "example.user@okaxis",
+        "valid": true
+      },
+      {
+        "input": "shop-123@ybl",
+        "valid": true
+      },
+      {
+        "input": "test_merchant@paytm",
+        "valid": true
+      },
+      {
+        "input": "9876543210@upi",
+        "valid": true
+      },
+      {
+        "input": "AB@OKHDFCBANK",
+        "valid": true
+      },
+      {
+        "input": "",
+        "valid": false,
+        "reason": "EMPTY"
+      },
+      {
+        "input": "noatsign",
+        "valid": false,
+        "reason": "INVALID_FORMAT"
+      },
+      {
+        "input": "a@b@c",
+        "valid": false,
+        "reason": "INVALID_FORMAT"
+      },
+      {
+        "input": "@ybl",
+        "valid": false,
+        "reason": "INVALID_HANDLE"
+      },
+      {
+        "input": "x@ybl",
+        "valid": false,
+        "reason": "INVALID_HANDLE"
+      },
+      {
+        "input": "us er@ybl",
+        "valid": false,
+        "reason": "INVALID_HANDLE"
+      },
+      {
+        "input": ".user@ybl",
+        "valid": false,
+        "reason": "INVALID_HANDLE"
+      },
+      {
+        "input": "user.@ybl",
+        "valid": false,
+        "reason": "INVALID_HANDLE"
+      },
+      {
+        "input": "user@",
+        "valid": false,
+        "reason": "INVALID_PROVIDER"
+      },
+      {
+        "input": "user@ok123",
+        "valid": false,
+        "reason": "INVALID_PROVIDER"
+      },
+      {
+        "input": "user@y",
+        "valid": false,
+        "reason": "INVALID_PROVIDER"
+      },
+      {
+        "input": "user@ok-axis",
+        "valid": false,
+        "reason": "INVALID_PROVIDER"
+      }
+    ],
+    "vehicle": [
+      {
+        "input": "MH12AB1234",
+        "valid": true,
+        "normalized": "MH12AB1234"
+      },
+      {
+        "input": "MH 12 AB 1234",
+        "valid": true,
+        "normalized": "MH12AB1234"
+      },
+      {
+        "input": "mh-12-ab-1234",
+        "valid": true,
+        "normalized": "MH12AB1234"
+      },
+      {
+        "input": "DL3CAB1234",
+        "valid": true,
+        "normalized": "DL3CAB1234"
+      },
+      {
+        "input": "KA01A1234",
+        "valid": true,
+        "normalized": "KA01A1234"
+      },
+      {
+        "input": "TN09BZ0001",
+        "valid": true,
+        "normalized": "TN09BZ0001"
+      },
+      {
+        "input": "UA07A1234",
+        "valid": true,
+        "normalized": "UA07A1234",
+        "note": "legacy Uttarakhand prefix"
+      },
+      {
+        "input": "TG09AB1234",
+        "valid": true,
+        "normalized": "TG09AB1234"
+      },
+      {
+        "input": "21BH0001A",
+        "valid": true,
+        "normalized": "21BH0001A"
+      },
+      {
+        "input": "22 BH 1234 AB",
+        "valid": true,
+        "normalized": "22BH1234AB"
+      },
+      {
+        "input": "",
+        "valid": false,
+        "reason": "EMPTY",
+        "normalized": null
+      },
+      {
+        "input": "XX12AB1234",
+        "valid": false,
+        "reason": "INVALID_STATE_CODE",
+        "normalized": null
+      },
+      {
+        "input": "MH12AB0000",
+        "valid": false,
+        "reason": "INVALID_NUMBER",
+        "normalized": null
+      },
+      {
+        "input": "MH00AB1234",
+        "valid": false,
+        "reason": "INVALID_DISTRICT_CODE",
+        "normalized": null
+      },
+      {
+        "input": "MH12ABCD1234",
+        "valid": false,
+        "reason": "INVALID_FORMAT",
+        "normalized": null
+      },
+      {
+        "input": "MH12AB123",
+        "valid": false,
+        "reason": "INVALID_FORMAT",
+        "normalized": null
+      },
+      {
+        "input": "MH12AB12345",
+        "valid": false,
+        "reason": "INVALID_FORMAT",
+        "normalized": null
+      },
+      {
+        "input": "MH12AB12#4",
+        "valid": false,
+        "reason": "INVALID_FORMAT",
+        "normalized": null
+      },
+      {
+        "input": "20BH1234AA",
+        "valid": false,
+        "reason": "INVALID_YEAR",
+        "normalized": null,
+        "note": "BH series started in 2021"
+      },
+      {
+        "input": "22BH0000AA",
+        "valid": false,
+        "reason": "INVALID_NUMBER",
+        "normalized": null
+      },
+      {
+        "input": "22BH1234IO",
+        "valid": false,
+        "reason": "INVALID_FORMAT",
+        "normalized": null,
+        "note": "BH series does not use I or O"
+      }
+    ]
+  },
+  "formatIndianNumber": [
+    {
+      "input": "0",
+      "expected": "0"
+    },
+    {
+      "input": "999",
+      "expected": "999"
+    },
+    {
+      "input": "1000",
+      "expected": "1,000"
+    },
+    {
+      "input": "100000",
+      "expected": "1,00,000"
+    },
+    {
+      "input": "1234567",
+      "expected": "12,34,567"
+    },
+    {
+      "input": "-1234567",
+      "expected": "-12,34,567"
+    },
+    {
+      "input": "123456789012",
+      "expected": "1,23,45,67,89,012"
+    },
+    {
+      "input": "1234567.891",
+      "fractionDigits": 2,
+      "expected": "12,34,567.89"
+    },
+    {
+      "input": "1234.5",
+      "fractionDigits": 2,
+      "expected": "1,234.50"
+    },
+    {
+      "input": "1234.567",
+      "expected": "1,234.567"
+    },
+    {
+      "input": "0.005",
+      "fractionDigits": 2,
+      "expected": "0.01"
+    },
+    {
+      "input": "-0.004",
+      "fractionDigits": 2,
+      "expected": "0.00"
+    },
+    {
+      "input": "999.995",
+      "fractionDigits": 2,
+      "expected": "1,000.00"
+    },
+    {
+      "input": "1234567.5",
+      "fractionDigits": 0,
+      "expected": "12,34,568"
+    },
+    {
+      "input": "99999.5",
+      "fractionDigits": 0,
+      "expected": "1,00,000"
+    },
+    {
+      "input": "00012345",
+      "expected": "12,345"
+    }
+  ],
+  "formatInvalidInputs": [
+    "abc",
+    "",
+    "1,000",
+    "1e5",
+    "12.",
+    "-",
+    ".5"
+  ],
+  "formatRupees": [
+    {
+      "input": "1234567.5",
+      "expected": "₹12,34,567.50"
+    },
+    {
+      "input": "0",
+      "expected": "₹0.00"
+    },
+    {
+      "input": "-1500",
+      "expected": "-₹1,500.00"
+    },
+    {
+      "input": "99.999",
+      "expected": "₹100.00"
+    },
+    {
+      "input": "100000",
+      "expected": "₹1,00,000.00"
+    },
+    {
+      "input": "0.5",
+      "expected": "₹0.50"
+    }
+  ],
+  "numberToWords": [
+    {
+      "input": 0,
+      "expected": "zero"
+    },
+    {
+      "input": 5,
+      "expected": "five"
+    },
+    {
+      "input": 13,
+      "expected": "thirteen"
+    },
+    {
+      "input": 21,
+      "expected": "twenty one"
+    },
+    {
+      "input": 40,
+      "expected": "forty"
+    },
+    {
+      "input": 100,
+      "expected": "one hundred"
+    },
+    {
+      "input": 101,
+      "expected": "one hundred one"
+    },
+    {
+      "input": 110,
+      "expected": "one hundred ten"
+    },
+    {
+      "input": 999,
+      "expected": "nine hundred ninety nine"
+    },
+    {
+      "input": 1000,
+      "expected": "one thousand"
+    },
+    {
+      "input": 1001,
+      "expected": "one thousand one"
+    },
+    {
+      "input": 10000,
+      "expected": "ten thousand"
+    },
+    {
+      "input": 99999,
+      "expected": "ninety nine thousand nine hundred ninety nine"
+    },
+    {
+      "input": 100000,
+      "expected": "one lakh"
+    },
+    {
+      "input": 1250000,
+      "expected": "twelve lakh fifty thousand"
+    },
+    {
+      "input": 10000000,
+      "expected": "one crore"
+    },
+    {
+      "input": 12345678,
+      "expected": "one crore twenty three lakh forty five thousand six hundred seventy eight"
+    },
+    {
+      "input": 1000000000,
+      "expected": "one hundred crore"
+    },
+    {
+      "input": 1000000000000,
+      "expected": "one lakh crore"
+    },
+    {
+      "input": -45,
+      "expected": "minus forty five"
+    },
+    {
+      "input": 9007199254740991,
+      "expected": "ninety crore seven lakh nineteen thousand nine hundred twenty five crore forty seven lakh forty thousand nine hundred ninety one"
+    }
+  ],
+  "rupeesToWords": [
+    {
+      "input": "1234.5",
+      "expected": "one thousand two hundred thirty four rupees and fifty paise"
+    },
+    {
+      "input": "1",
+      "expected": "one rupee"
+    },
+    {
+      "input": "0",
+      "expected": "zero rupees"
+    },
+    {
+      "input": "0.01",
+      "expected": "one paisa"
+    },
+    {
+      "input": "0.75",
+      "expected": "seventy five paise"
+    },
+    {
+      "input": "1250000",
+      "expected": "twelve lakh fifty thousand rupees"
+    },
+    {
+      "input": "2.999",
+      "expected": "three rupees"
+    },
+    {
+      "input": "-10.10",
+      "expected": "minus ten rupees and ten paise"
+    }
+  ],
+  "formatIndianShort": [
+    {
+      "input": 12500000,
+      "expected": "1.25 Cr",
+      "expectedLong": "1.25 crore"
+    },
+    {
+      "input": 150000,
+      "expected": "1.5 L",
+      "expectedLong": "1.5 lakh"
+    },
+    {
+      "input": 45000,
+      "expected": "45 K",
+      "expectedLong": "45 thousand"
+    },
+    {
+      "input": 999,
+      "expected": "999",
+      "expectedLong": "999"
+    },
+    {
+      "input": 0,
+      "expected": "0",
+      "expectedLong": "0"
+    },
+    {
+      "input": 9999999,
+      "expected": "1 Cr",
+      "expectedLong": "1 crore"
+    },
+    {
+      "input": 99995,
+      "expected": "1 L",
+      "expectedLong": "1 lakh"
+    },
+    {
+      "input": 99950,
+      "expected": "99.95 K",
+      "expectedLong": "99.95 thousand"
+    },
+    {
+      "input": -12500000,
+      "expected": "-1.25 Cr",
+      "expectedLong": "-1.25 crore"
+    },
+    {
+      "input": 1000000000000,
+      "expected": "1,00,000 Cr",
+      "expectedLong": "1,00,000 crore"
+    },
+    {
+      "input": 1234,
+      "expected": "1.23 K",
+      "expectedLong": "1.23 thousand"
+    },
+    {
+      "input": 1235,
+      "expected": "1.24 K",
+      "expectedLong": "1.24 thousand"
+    },
+    {
+      "input": 10000000,
+      "expected": "1 Cr",
+      "expectedLong": "1 crore"
+    }
+  ]
+}
