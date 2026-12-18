@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest a new function, option or improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API
+      description: Show the TypeScript and/or Java call you would like to write.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Format specification / sources
+      description: Official documentation for the format, if any.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Project rules
+      options:
+        - label: This is format-only and works offline (no external API calls).
+          required: true
+        - label: I'm willing to open a PR for this.

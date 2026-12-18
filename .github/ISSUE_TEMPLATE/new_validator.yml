@@ -1,0 +1,32 @@
+name: New validator
+description: Propose a validator for another Indian identifier (TAN, CIN, Aadhaar format…)
+title: "feat: add <NAME> validator"
+labels: ["enhancement", "new validator"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Identifier
+      placeholder: TAN (Tax Deduction and Collection Account Number)
+    validations:
+      required: true
+  - type: textarea
+    id: format
+    attributes:
+      label: Format
+      description: Length, character classes per position, check digit algorithm, reference data needed.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: Links to the issuing authority's documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: vectors
+    attributes:
+      label: Draft test vectors
+      description: Valid and invalid examples with expected reason codes. Never real personal data.
+      render: json

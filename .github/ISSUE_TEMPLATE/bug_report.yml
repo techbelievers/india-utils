@@ -1,0 +1,48 @@
+name: Bug report
+description: A validator or formatter gives a wrong result
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Please do not paste real personal data** (someone's PAN, mobile number, etc.).
+        Change a few characters, or use a made-up value that shows the same problem.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - npm (@techbelievers/india-utils)
+        - Java (com.techbelievers:india-utils)
+        - Spring Boot starter
+        - Shared data (states / test vectors)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Code to reproduce
+      render: ts
+      placeholder: |
+        validateGstin('...') // got { valid: false, reason: 'INVALID_CHECKSUM' }
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result, and why
+      description: Link to an official source (GSTN, RBI, NPCI, MoRTH…) if you can.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: Node 20 / Chrome 131 / Java 21 / Spring Boot 3.5
