@@ -121,3 +121,10 @@ Scopes: `js`, `java`, `spring`, `data`, `docs`, `ci`, `deps`. Keep the subject i
 - Maintainers squash-merge, and the PR title becomes the commit message, so make it a Conventional Commit.
 
 First PR? Welcome! 🎉 Comment on an issue to claim it, and ask anything in the issue or a draft PR.
+
+## Branch protection
+
+`main` is protected by the ruleset in [`.github/rulesets/protect-main.json`](.github/rulesets/protect-main.json):
+no force pushes or deletion, changes land through pull requests (squash merge), review threads must be
+resolved, and the **CI passed** check must be green. To change it, edit the JSON and re-import it under
+*Settings → Rules → Rulesets*.
