@@ -54,7 +54,7 @@ Then, in **Settings**:
 4. Create a GPG signing key and publish the public half:
 
    ```bash
-   gpg --quick-generate-key "Raj Patil <techbelievers@gmail.com>" ed25519 sign 3y
+   gpg --quick-generate-key "Raj Patil <info@techbelievers.com>" ed25519 sign 3y
    gpg --list-secret-keys --keyid-format=long      # note the key id
    gpg --keyserver keys.openpgp.org --send-keys <KEY_ID>
    gpg --keyserver keyserver.ubuntu.com --send-keys <KEY_ID>
