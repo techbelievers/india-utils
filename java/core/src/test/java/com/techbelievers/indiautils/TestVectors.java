@@ -8,8 +8,11 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
-/** Loads /data/test-vectors.json, the same file the TypeScript suite uses. */
-final class TestVectors {
+/**
+ * Loads /data/test-vectors.json, the same file the TypeScript suite uses. Published as part of the
+ * core test-jar so the Spring Boot starter tests use the same vectors.
+ */
+public final class TestVectors {
   private TestVectors() {}
 
   static final Map<String, Object> ROOT = load();
@@ -26,17 +29,17 @@ final class TestVectors {
   }
 
   @SuppressWarnings("unchecked")
-  static Map<String, List<Map<String, Object>>> validators() {
+  public static Map<String, List<Map<String, Object>>> validators() {
     return (Map<String, List<Map<String, Object>>>) ROOT.get("validators");
   }
 
   @SuppressWarnings("unchecked")
-  static List<Map<String, Object>> cases(String key) {
+  public static List<Map<String, Object>> cases(String key) {
     return (List<Map<String, Object>>) ROOT.get(key);
   }
 
   @SuppressWarnings("unchecked")
-  static List<String> strings(String key) {
+  public static List<String> strings(String key) {
     return (List<String>) ROOT.get(key);
   }
 }
