@@ -1,0 +1,14 @@
+# Node
+node_modules/
+js/dist/
+js/coverage/
+*.tgz
+# Java / Maven
+target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
